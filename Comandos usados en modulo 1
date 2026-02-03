@@ -1,0 +1,56 @@
+Comandos usados practica 2
+
+1 ip a
+2 sudo nano /etc/network/interfaces
+auto lo
+iface lo inet loopback
+
+auto enp0s3
+iface enp0s3 inet dhcp
+
+3 sudo systemtcl restart networking
+4 ip a show enp0s3
+5 sudo nano /etc/network/interfaces
+auto lo
+iface lo inet loopback
+
+auto enp0s3
+iface enp0s3 inet static
+    address 192.168.1.200
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+
+6 sudo systemtcl restart networking
+7 ip a show enp0s3
+8 reboot
+9 ip a showenp0s3
+10 sudo nan /etc/resolv.conf
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+
+11 ping -c 4 8.8.8.8
+12 ping -c 4 google.com
+
+Comandos usados practica 3
+
+1 sudo adduser Usuario3
+2 id Usuario3
+3 grep Usuario3 /etc/passwd
+4 sudo groupadd grupo-passwd
+5 getent group grupo-practica
+6 sudo usermod -aG grupo-practica Usuario3
+7 groups Usuario3
+
+Comandos usados practica 4
+
+1 mkdir permisos_practica
+2 cd permisos_practica
+3 touch archivo1.txt archivo2.txt
+4 ls -l
+5 chmod u+x archivo1.txt
+6 ls -l archivo1.txt
+7 chmod 644 archivo2.txt
+8 chmod 755 permisos_practica
+9 sudo chown usuario3 archivo1.txt
+10 sudo chown usuario3:grupo_practica archivo2.txt
+11 ls -l
